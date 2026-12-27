@@ -2,8 +2,8 @@
 
 ES-MDA history matching in Rust with a Python interface to forward models. The
 Rust library uses only the standard library. Python calls the same update via
-PyO3. The example studies use Darcy and Rumbal as separate executables, so
-neither repository is a build dependency.
+PyO3. The optional joint experiment links Rumbal and its vendored Darcy
+in a separate executable. The core and wheel build independently.
 
 ## Start locally
 
@@ -21,8 +21,19 @@ python3.12 -m venv .venv
 
 The Python wheel uses the CPython 3.10+ stable ABI. A local Apple Silicon wheel
 can be installed offline with `.venv/bin/python -m pip install --no-index dist/*.whl`.
-The packaged Python interface needs no runtime dependencies. Use
+The base Python interface needs no runtime dependencies. The optional
+`calibration` extra adds NumPy for the new studies. Use
 `cargo doc --locked --no-deps --open` for the Rust API.
+
+## Blind forecasts and joint history matching
+
+- [Egg 80/20 benchmark](results/egg-split/README.md) compares direct log
+  permeability, PCA and nonlinear Gaussian latent updates on an 80/20 split of
+  published realizations. GPU results are interim for six complete test cases. [Reproduce or verify](docs/egg-split.md) the study
+  with the optional NumPy calibration package and the Modal runner.
+- [Coupled diagnosis](docs/joint.md) matches reservoir, well, lift, pipe and
+  metering uncertainty in one 12-parameter inversion. Extra instrumentation
+  identified the cause and direction in 23 of 24 controlled synthetic tests.
 
 ## Full Egg waterflood
 
@@ -60,6 +71,9 @@ resulting models. For a coupled example see [the two-well experiment](bench/coup
 | 3. Geology | [Grid priors](src/spatial.rs), [distance and network taper](python/esflow/geo.py) | [SPE1](results/spe1.json), [Full Egg forecasts](results/egg-life/README.md) |
 | 4. Field scale | [Device scheduler](python/esflow/runner.py), [Norne METRIC driver](bench/norne.py) | [CPU](results/norne-cpu.json), [H100](results/gpu.json) |
 | 5. Decisions | [Discounted economics and search](python/esflow/optimize.py), [weighted risk](src/decision.rs) | [Six schedules under three handling limits](results/policies.json) |
+| 6. Geological representations | [Bounded log K and residual-preserving decoders](python/esflow/calibration.py) | [Geological checks](results/egg-split/generator.json) |
+| 7. Forecast calibration | [Localized GPU smoother](bench/egg_split.py), [discrepancy model and scores](python/esflow/evaluation.py) | [Interim paired scores](results/egg-split/scores.json) |
+| 8. Coupled diagnosis | [Rust bridge](joint/src/main.rs), [joint inversion](bench/joint.py) | [Instrumentation study](results/joint.json) |
 
 Read the [results and limitations](results/README.md), [method and API](docs/method.md)
 and [reproduction guide](docs/reproduce.md). The hardware archive includes
