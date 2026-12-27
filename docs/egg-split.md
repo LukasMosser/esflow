@@ -177,3 +177,53 @@ All functions have zero configured retries. Resuming prior or compare skips
 existing reports. Set --max-new-cases to the remaining count when resuming.
 The full scorer requires all cases and verifies file identities.
 An interrupted run may incur additional charges when resumed.
+
+## Local Metal continuation
+
+The optional [local runner](../bench/metal_egg.py) uses Darcy's Metal
+sparse matrix product in an isolated FIELD build. The Mac CPU handles
+assembly, preconditioning, double-precision residual checks and NumPy
+ES-MDA updates. The runner checks the device and dispatch counts, records
+precision retries and rejects missing GPU diagnostics.
+
+[Qualification on an M1 Pro](../results/egg-metal/qualification.json)
+used the source snapshot recorded in the report, one warm-up and one
+timed execution per batch. Four training maps ran through day 360 and
+two through day 3,600 with independent adaptive steps. In the two full
+runs the largest absolute difference from the CPU archive in field rates
+was 0.020 STB/day. The largest relative endpoint cumulative oil difference
+was 2.30 × 10⁻⁸ or less. The full runs used 7,457 Metal products and zero
+precision retries. This is a device check on the original snapshot. A new
+build must qualify on the target Mac before use.
+
+For a fresh build, use the pinned FIELD revision above and a sibling Darcy
+clone containing the merged Metal commit
+`8974998ce292f783f6f8cee9b67fea80a2da0022`. The builder reads six
+hash-checked files from that commit. The original local experiment used
+an earlier snapshot supported by the optional `--overlay` directory.
+Keep its existing executable and qualification together when resuming.
+
+```sh
+.venv/bin/python bench/metal_build.py
+.venv/bin/python bench/metal_egg.py qualify
+```
+
+The continuation needs the original H100 pilot, four prior batches and
+any completed cases in `.data/egg-split`, plus the local Egg inputs. These
+ignored caches are separate from the published study summaries. For an
+existing qualified build, start with `plan`. It checks hashes and lists
+missing cases without running the simulator. The following run command
+processes at most one case. It never contacts Modal.
+
+```sh
+.venv/bin/python bench/metal_egg.py plan
+nice -n 15 .venv/bin/python bench/metal_egg.py run --workers 4 --limit 1
+.venv/bin/python bench/score_split.py --interim --metal .data/egg-metal --out target/combined
+.venv/bin/python bench/score_split.py --verify --out target/combined
+```
+
+Each case has three 80-member history passes and one 80-member full
+forecast pass. Interrupted passes resume from individual verified member
+files in `.data/egg-metal`. Scoring uses completed cases only. The combined
+report identifies mixed-device test IDs and separately summarizes complete
+triplets on each backend. Omit `--interim` to require all 60 cases.

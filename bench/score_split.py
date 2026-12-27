@@ -263,13 +263,63 @@ def represented(keys):
     return tuple(i for i in TEST if all((i, k) in keys for k in METHODS))
 
 
-def score(cache, darcy, out, *, interim=False):
+def collect_runs(cache, metal, obs, binary, inputs, interim):
+    runs = verify_runs(cache / "runs", obs, binary, inputs, interim=interim or metal is not None)
+    if metal is None:
+        return runs, None
+    from metal_build import OVERLAY, SNAPSHOT
+    from metal_egg import validated
+
+    qualification = json.loads((metal / "qualification.json").read_bytes())
+    if (
+        qualification["deck"] != inputs["egg.DATA"]
+        or qualification["reference"] != check_reference()
+        or qualification["build"]["darcy"] != REV
+        or qualification["build"]["overlay"] not in (OVERLAY, SNAPSHOT)
+    ):
+        raise ValueError("wrong local qualification")
+    local = verify_runs(metal / "runs", obs, qualification["build"]["binary"], inputs, interim=True)
+    if set(runs) & set(local):
+        raise ValueError("duplicate case on two devices")
+    for report in local.values():
+        validated(report, qualification)
+    runs.update(local)
+    if not interim and represented(runs) != TEST:
+        raise ValueError("incomplete combined experiment")
+    return runs, qualification
+
+
+def device_summary(runs, rows):
+    # Compare on the same hardware separately. A partially resumed truth can mix devices.
+    result = {}
+    for hardware in ("cuda", "metal"):
+        subset = {key: r for key, r in runs.items() if r.get("backend", "cuda") == hardware}
+        ids = represented(subset)
+        stats = [v for r in subset.values() for step in r["steps"] for v in step["stats"]]
+        result[hardware] = dict(
+            cases=len(subset),
+            paired_ids=list(ids),
+            simulations=len(stats),
+            metal_products=sum(s.get("metal_products", 0) for s in stats),
+            metal_retries=sum(s.get("metal_retries", 0) for s in stats),
+            elapsed=sum(r["elapsed"] for r in subset.values()),
+            methods=aggregate({i: rows[i] for i in ids}, paired_ids=ids) if ids else {},
+        )
+    result["mixed_ids"] = [
+        i
+        for i in represented(runs)
+        if i not in result["cuda"]["paired_ids"] + result["metal"]["paired_ids"]
+    ]
+    return result
+
+
+def score(cache, darcy, out, *, interim=False, metal=None):
     from geology_check import check
 
     fingerprint = check_reference()
     pilot, baseline, prior, x, mask, inputs = read_baseline(cache, darcy)
     obs = measurements()
-    runs = verify_runs(cache / "runs", obs, pilot["binary"], inputs, interim=interim)
+    runs, qualification = collect_runs(cache, metal, obs, pilot["binary"], inputs, interim)
     ids = represented(runs)
     if not ids:
         raise ValueError("no complete triplets")
@@ -290,7 +340,8 @@ def score(cache, darcy, out, *, interim=False):
         }
         for name in METHODS:
             r = runs[i, name]
-            with np.load(cache / f"runs/{i}-{name}.npz") as z:
+            folder = metal if r.get("backend") == "metal" else cache
+            with np.load(folder / f"runs/{i}-{name}.npz") as z:
                 pred = z["predictions"]
             rows[i][name] = dict(
                 scores=evaluate(pred, t, i),
@@ -331,6 +382,10 @@ def score(cache, darcy, out, *, interim=False):
     def save(path, value):
         (out / path).write_text(json.dumps(value, allow_nan=False, indent=2) + "\n")
 
+    if qualification is not None:
+        report["metal_build"] = qualification["build"]
+        report["by_backend"] = device_summary(runs, rows)
+        save("metal-qualification.json", qualification)
     save("generator.json", check(darcy))
     save("scores.json", report)
     save("cases.json", rows)
@@ -364,7 +419,7 @@ def verify_archive(out):
         or summary["complete"] != (ids == TEST)
         or tuple(summary["paired_ids"]) != ids
         or len(keys) != len(set(keys))
-        or any(r["binary"] != summary["binary"] for r in records)
+        or any(r["binary"] != summary["binary"] for r in baseline)
     ):
         raise ValueError("wrong reference or experiment design")
     obs = measurements()
@@ -372,7 +427,24 @@ def verify_archive(out):
     for i, t in zip(ids, reference(ids), strict=True):
         if evaluate(prior, t, i) != rows[i]["prior"]["scores"]:
             raise ValueError("baseline scores changed")
+    if "metal_build" in summary:
+        from metal_egg import validated
+
+        qualification = json.loads((out / "metal-qualification.json").read_bytes())
+        if (
+            qualification["build"] != summary["metal_build"]
+            or qualification["reference"] != check_reference()
+        ):
+            raise ValueError("changed local qualification")
+        if summary["by_backend"] != device_summary(dict(zip(keys, runs, strict=True)), rows):
+            raise ValueError("backend breakdown differs")
     for r in runs:
+        if r.get("backend") == "metal":
+            if "metal_build" not in summary:
+                raise ValueError("unqualified Metal report")
+            validated(r, qualification)
+        elif r.get("backend", "cuda") != "cuda" or r["binary"] != summary["binary"]:
+            raise ValueError("unqualified device")
         i = r["identity"]
         if (
             r["inputs"] != summary["inputs"]
@@ -416,8 +488,13 @@ if __name__ == "__main__":
         action="store_true",
         help="Score only complete triplets, retaining an explicit missing-case list",
     )
+    p.add_argument(
+        "--metal", type=Path, help="Merge verified local FIELD runs with the original CUDA cache"
+    )
     args = p.parse_args()
+    if args.metal is not None and args.out.resolve() == (ROOT / "results/egg-split").resolve():
+        p.error("use --out with a separate directory to retain the historical CUDA evidence")
     if args.verify:
         verify_archive(args.out)
     else:
-        score(args.cache, args.darcy, args.out, interim=args.interim)
+        score(args.cache, args.darcy, args.out, interim=args.interim, metal=args.metal)

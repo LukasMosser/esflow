@@ -29,8 +29,9 @@ The base Python interface needs no runtime dependencies. The optional
 
 - [Egg 80/20 benchmark](results/egg-split/README.md) compares direct log
   permeability, PCA and nonlinear Gaussian latent updates on an 80/20 split of
-  published realizations. GPU results are interim for six complete test cases. [Reproduce or verify](docs/egg-split.md) the study
-  with the optional NumPy calibration package and the Modal runner.
+  published realizations. [Interim results](docs/egg-split.md) cover six
+  complete test cases. The [local Metal runner](docs/egg-split.md#local-metal-continuation)
+  can continue a cached H100 study on Apple silicon.
 - [Coupled diagnosis](docs/joint.md) matches reservoir, well, lift, pipe and
   metering uncertainty in one 12-parameter inversion. Extra instrumentation
   identified the cause and direction in 23 of 24 controlled synthetic tests.
