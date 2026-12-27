@@ -1,0 +1,7 @@
+[package]
+name = "esflow"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Ensemble history matching and probabilistic production planning"
+include = ["Cargo.toml", "Cargo.lock", "README.md", "src/**", "tests/*.rs"]

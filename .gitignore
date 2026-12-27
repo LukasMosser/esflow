@@ -1,0 +1,17 @@
+/target/
+/bindings/target/
+.venv/
+__pycache__/
+*.pyc
+*.so
+*.pyd
+*.dylib
+*.egg-info/
+/dist/
+/.data/
+*.UNRST
+*.dcr
+.DS_Store
+.ruff_cache/
+.env
+.env.*

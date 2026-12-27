@@ -1,0 +1,417 @@
+{
+  "active": 44431,
+  "backend": "cpu",
+  "manifest": "8c755885fe0b7eb50a370abed996f7c747843757ee179911defa6729782493d5",
+  "reference_sha256": "ad725244171b6b72f2cdded4dfdf9760c34d79bdcfb8efc0de8a55e65c03eb7d",
+  "executable_sha256": "43aa95458876f828abc16ce0b37166e1efac077c0a50c373202b2bacc81ab0c6",
+  "flags": [
+    "--reports-only",
+    "--newton-only",
+    "--max-dt",
+    "3"
+  ],
+  "fit_days": [
+    8.0
+  ],
+  "observations": [
+    [
+      0,
+      "FPR",
+      0.03
+    ],
+    [
+      0,
+      "WBHP_D-1H",
+      1.0
+    ]
+  ],
+  "data": [
+    271.32220458984375,
+    219.69378662109375
+  ],
+  "prior": [
+    [
+      0.009283057229518887,
+      0.05678164709920831
+    ],
+    [
+      -0.06692121628537082,
+      0.03004190134309162
+    ],
+    [
+      -0.1331809271885936,
+      0.012689479447867608
+    ],
+    [
+      -0.12787266553741453,
+      0.014912473896275341
+    ]
+  ],
+  "posterior": {
+    "models": [
+      [
+        0.08015664633457317,
+        0.07837508503272174
+      ],
+      [
+        -0.046936919963396224,
+        0.03613462262169422
+      ],
+      [
+        -0.07933428741456122,
+        0.029096296558869333
+      ],
+      [
+        -0.1228840817239232,
+        0.016436749046968818
+      ]
+    ],
+    "predictions": [
+      [
+        271.3246879436896,
+        220.4460689788563
+      ],
+      [
+        271.31650072917466,
+        219.31271479033217
+      ],
+      [
+        271.31494949059055,
+        219.02426670338772
+      ],
+      [
+        271.31178921826563,
+        218.60046486479158
+      ]
+    ],
+    "alphas": [
+      2.0,
+      2.0
+    ],
+    "pre_update_mse": [
+      0.4238993760910489,
+      0.41636972100960773
+    ]
+  },
+  "work": [
+    [
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 45,
+        "linear": 318,
+        "max_cnv": 4.2883166201720005e-05,
+        "max_balance": 3.2018413688098206e-09,
+        "inventory_error": [
+          1.2707061797069833e-08,
+          8.468258969559684e-09,
+          7.916381685154104e-09
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 11,
+        "rejected": 1,
+        "newton": 68,
+        "linear": 389,
+        "max_cnv": 9.299924967764247e-05,
+        "max_balance": 5.374145779875776e-09,
+        "inventory_error": [
+          1.9997404717659617e-08,
+          1.6640825357435966e-08,
+          1.6594098539427606e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 45,
+        "linear": 311,
+        "max_cnv": 8.989274254987635e-05,
+        "max_balance": 3.4511794928740838e-09,
+        "inventory_error": [
+          1.3599790631024721e-08,
+          4.417054517599166e-09,
+          2.11084742402035e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 46,
+        "linear": 301,
+        "max_cnv": 8.867131952747095e-05,
+        "max_balance": 2.856948988635249e-09,
+        "inventory_error": [
+          1.142205309577967e-08,
+          2.9422247669839487e-09,
+          1.89626795036231e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      }
+    ],
+    [
+      {
+        "accepted": 4,
+        "rejected": 0,
+        "newton": 21,
+        "linear": 142,
+        "max_cnv": 9.255024404675199e-05,
+        "max_balance": 2.4726305853459406e-09,
+        "inventory_error": [
+          2.2100475305266644e-09,
+          5.01122259148166e-10,
+          1.3323701963159784e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 4,
+        "rejected": 0,
+        "newton": 25,
+        "linear": 162,
+        "max_cnv": 6.489896140896748e-05,
+        "max_balance": 1.40331779327447e-09,
+        "inventory_error": [
+          4.558490847544147e-09,
+          4.6017977601337105e-10,
+          1.3314721673911295e-09
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 4,
+        "rejected": 0,
+        "newton": 20,
+        "linear": 121,
+        "max_cnv": 2.2081419079767746e-05,
+        "max_balance": 7.605075157786743e-09,
+        "inventory_error": [
+          1.4555850918377503e-08,
+          6.925043095856595e-09,
+          4.8452958634417444e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 4,
+        "rejected": 0,
+        "newton": 21,
+        "linear": 128,
+        "max_cnv": 6.738296422285382e-05,
+        "max_balance": 3.438295054921558e-09,
+        "inventory_error": [
+          1.6304325234261324e-08,
+          2.914789725870033e-09,
+          7.209005223016799e-09
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      }
+    ],
+    [
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 48,
+        "linear": 329,
+        "max_cnv": 9.153524964933634e-05,
+        "max_balance": 2.9939021707912753e-09,
+        "inventory_error": [
+          5.232203579454423e-09,
+          9.420663578282109e-09,
+          1.2344487851420116e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 48,
+        "linear": 330,
+        "max_cnv": 9.287505219385272e-05,
+        "max_balance": 1.2148931891127517e-09,
+        "inventory_error": [
+          3.8046752908403775e-09,
+          7.016987814410643e-10,
+          7.0823005623795445e-09
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 49,
+        "linear": 331,
+        "max_cnv": 9.222883624956055e-05,
+        "max_balance": 7.500836744132532e-09,
+        "inventory_error": [
+          8.945407003328655e-09,
+          1.0168296024223968e-08,
+          8.764111996106867e-09
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      },
+      {
+        "accepted": 10,
+        "rejected": 0,
+        "newton": 46,
+        "linear": 313,
+        "max_cnv": 9.169664418483254e-05,
+        "max_balance": 1.3164230702183069e-08,
+        "inventory_error": [
+          1.946846002594328e-08,
+          1.849293392047122e-08,
+          2.244220607065645e-08
+        ],
+        "gpu_assemblies": 0,
+        "gpu_updates": 0,
+        "gpu_well_solves": 0,
+        "gpu_tracer_steps": 0
+      }
+    ]
+  ],
+  "held_out": [
+    {
+      "day": 25.0,
+      "scores": {
+        "FPR": {
+          "reference": 270.30987548828125,
+          "prior": {
+            "q10": 270.2910210382775,
+            "median": 270.29575730505815,
+            "q90": 270.3072426799268,
+            "covered": false,
+            "crps": 0.007759389259831551
+          },
+          "posterior": {
+            "q10": 270.2942126620098,
+            "median": 270.30060689514283,
+            "q90": 270.31450188867046,
+            "covered": true,
+            "crps": 0.006066777605266083
+          }
+        },
+        "WBHP_D-1H": {
+          "reference": 202.42869567871094,
+          "prior": {
+            "q10": 200.63442520424132,
+            "median": 201.15799832993355,
+            "q90": 202.33501874168203,
+            "covered": false,
+            "crps": 0.7056876582158136
+          },
+          "posterior": {
+            "q10": 200.9899756050573,
+            "median": 201.67499319610113,
+            "q90": 203.0292383899444,
+            "covered": true,
+            "crps": 0.5204257757616979
+          }
+        },
+        "FWPR": {
+          "reference": 5.87677001953125,
+          "prior": {
+            "q10": 5.868665558871614,
+            "median": 5.874529249455431,
+            "q90": 5.882025229959994,
+            "covered": true,
+            "crps": 0.0030570879874687873
+          },
+          "posterior": {
+            "q10": 5.868809431990337,
+            "median": 5.8698424998222025,
+            "q90": 5.875985475380749,
+            "covered": false,
+            "crps": 0.0039226548554825436
+          }
+        },
+        "FOPT": {
+          "reference": 131521.921875,
+          "prior": {
+            "q10": 131520.52965172008,
+            "median": 131528.4814507807,
+            "q90": 131533.1557934018,
+            "covered": true,
+            "crps": 3.7068440151451796
+          },
+          "posterior": {
+            "q10": 131518.03066488376,
+            "median": 131524.41418846144,
+            "q90": 131529.74551080904,
+            "covered": true,
+            "crps": 2.0307293253135867
+          }
+        },
+        "FWPT": {
+          "reference": 135.78639221191406,
+          "prior": {
+            "q10": 135.3731996809713,
+            "median": 135.39290438273423,
+            "q90": 135.47973676855946,
+            "covered": false,
+            "crps": 0.341501158734534
+          },
+          "posterior": {
+            "q10": 135.3739319675988,
+            "median": 135.41473809059949,
+            "q90": 135.59493493719282,
+            "covered": false,
+            "crps": 0.26348684245274256
+          }
+        },
+        "FGPT": {
+          "reference": 14269231.0,
+          "prior": {
+            "q10": 14265730.163745696,
+            "median": 14267398.850971822,
+            "q90": 14270198.789282775,
+            "covered": true,
+            "crps": 1065.2714188923128
+          },
+          "posterior": {
+            "q10": 14266944.937713819,
+            "median": 14268830.207770955,
+            "q90": 14271044.284452017,
+            "covered": true,
+            "crps": 531.7512974577257
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "deck": "94f482c27a68e8b3f5cf58948f84ec0c8fe7e4dbf34a342e9a05c2cf7c3934f3",
+  "recorded_binary": "2cc1f15d566038ec5554607160d574a26e0b961e60a13b3ac7e79369380b8809",
+  "days": 3600,
+  "reports": 120,
+  "field_csv_sha256": "3628782fb95d4b610435eafa983e47ab5601f7039ee151bb7a60852562a4fdc0",
+  "max_sum_error": 4.990852175978944e-11,
+  "stock": {
+    "sha256": "83de681a60b609f33b5c6f99b33032c779657f25a46639ca80cc07585cf477b0",
+    "identical_field_csv": true,
+    "identical_counters": true,
+    "producer_samples": 0
+  },
+  "observer": {
+    "sha256": "138cb339338ad0a57b3cc2e39369f390cf61a8ae68e69bf871fe2ce572a93e29",
+    "identical_field_csv": true,
+    "identical_counters": true,
+    "producer_samples": 480
+  }
+}

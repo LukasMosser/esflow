@@ -1,0 +1,908 @@
+{
+  "device": "NVIDIA H100 80GB HBM3, 620.70.10, 81559 MiB",
+  "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "cuda": "12.8.1",
+  "tests": [
+    [
+      "darcy_history-8d3e515d76f39e58",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "darcy-11715361454f45c1",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "darcy_cuda-32526c59149ae88b",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "darcy_init-a1290cfdf4ad57d2",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "simulation-d8d9a5acd4b0ff3b",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "corner-47511658a8b1b306",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "field_regressions-f40f6919c33435a7",
+      "test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "water-a3b2c138d6dfd092",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s"
+    ],
+    [
+      "history-3b099c25c70b88b7",
+      "test result: ok. 4 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.20s"
+    ],
+    [
+      "aquifers-5d50bbe418e017dc",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    [
+      "gas_startup-a211ed60381eb6b4",
+      "test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.18s"
+    ],
+    [
+      "groups-946eeac8e10a2dd8",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s"
+    ],
+    [
+      "blackoil-3f5212f5b8885752",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s"
+    ],
+    [
+      "norne_history-74be1085b0550dec",
+      "test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ],
+    [
+      "restart-6fe39dc2d7d1a964",
+      "test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.31s"
+    ],
+    [
+      "eclipse-4fad0879cb1aa5f4",
+      "test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ]
+  ],
+  "failures": [
+    [
+      "darcy/target/release/deps/darcy-30781e9f710f1471",
+      "ader_matches_properties_derivatives_and_switches ... FAILED\n\nfailures:\n\n---- corner::properties::pack::tests::metric_header_matches_regional_properties_derivatives_and_updates stdout ----\n\nthread 'corner::properties::pack::tests::metric_header_matches_regional_properties_derivatives_and_updates' (140) panicked at src/gpu_fluid.rs:302:9:\nassertion failed: build.unwrap().success()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- gpu_fluid::tests::header_matches_properties_derivatives_and_switches stdout ----\n\nthread 'gpu_fluid::tests::header_matches_properties_derivatives_and_switches' (181) panicked at src/gpu_fluid.rs:302:9:\nassertion failed: build.unwrap().success()\n\n\nfailures:\n    corner::properties::pack::tests::metric_header_matches_regional_properties_derivatives_and_updates\n    gpu_fluid::tests::header_matches_properties_derivatives_and_switches\n\ntest result: FAILED. 63 passed; 2 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.05s\n\n",
+      "/tmp/darcy-fluid-120-ThreadId(21)/probe.cpp:4:10: fatal error: fluid.cuh: No such file or directory\n    4 | #include \"fluid.cuh\"\n      |          ^~~~~~~~~~~\ncompilation terminated.\n/tmp/darcy-fluid-120-ThreadId(62)/probe.cpp:4:10: fatal error: fluid.cuh: No such file or directory\n    4 | #include \"fluid.cuh\"\n      |          ^~~~~~~~~~~\ncompilation terminated.\n"
+    ]
+  ],
+  "errors": {},
+  "norne": {
+    "active": 44431,
+    "backend": "cuda",
+    "manifest": "8c755885fe0b7eb50a370abed996f7c747843757ee179911defa6729782493d5",
+    "reference_sha256": "ad725244171b6b72f2cdded4dfdf9760c34d79bdcfb8efc0de8a55e65c03eb7d",
+    "executable_sha256": "e00df61e4206c17163f17c6b40ed5b9ed4aed47b46818603ab5a759fda85fcd9",
+    "flags": [
+      "--reports-only",
+      "--newton-only",
+      "--max-dt",
+      "3",
+      "--gpu"
+    ],
+    "fit_days": [
+      8.0
+    ],
+    "observations": [
+      [
+        0,
+        "FPR",
+        0.03
+      ],
+      [
+        0,
+        "WBHP_D-1H",
+        1.0
+      ]
+    ],
+    "data": [
+      271.32220458984375,
+      219.69378662109375
+    ],
+    "prior": [
+      [
+        0.009283057229518887,
+        0.05678164709920831
+      ],
+      [
+        -0.06692121628537082,
+        0.03004190134309162
+      ],
+      [
+        -0.1331809271885936,
+        0.012689479447867608
+      ],
+      [
+        -0.12787266553741453,
+        0.014912473896275341
+      ]
+    ],
+    "posterior": {
+      "models": [
+        [
+          0.08015744737775997,
+          0.07837438451807353
+        ],
+        [
+          -0.04693036263170025,
+          0.03613788082146427
+        ],
+        [
+          -0.07933205794133871,
+          0.029095370380746405
+        ],
+        [
+          -0.12288186404889082,
+          0.016438637131691414
+        ]
+      ],
+      "predictions": [
+        [
+          271.32432732854386,
+          220.4400079501408
+        ],
+        [
+          271.31649034475004,
+          219.31277453450878
+        ],
+        [
+          271.31453788450716,
+          219.0171798445067
+        ],
+        [
+          271.31186753445184,
+          218.6005872823964
+        ]
+      ],
+      "alphas": [
+        2.0,
+        2.0
+      ],
+      "pre_update_mse": [
+        0.4240675892977377,
+        0.4164371542467732
+      ]
+    },
+    "work": [
+      [
+        {
+          "accepted": 10,
+          "rejected": 0,
+          "newton": 46,
+          "linear": 202,
+          "max_cnv": 8.443528975164192e-05,
+          "max_balance": 2.344258495330824e-09,
+          "inventory_error": [
+            6.895793841442778e-09,
+            4.685070845904574e-09,
+            6.99270250428412e-09
+          ],
+          "gpu_assemblies": 56,
+          "gpu_updates": 46,
+          "gpu_well_solves": 168,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 10,
+          "rejected": 0,
+          "newton": 48,
+          "linear": 206,
+          "max_cnv": 7.163655275535508e-05,
+          "max_balance": 1.705746546388121e-09,
+          "inventory_error": [
+            9.309296979100204e-09,
+            1.591692867269819e-09,
+            5.433646783556165e-09
+          ],
+          "gpu_assemblies": 58,
+          "gpu_updates": 48,
+          "gpu_well_solves": 174,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 10,
+          "rejected": 0,
+          "newton": 46,
+          "linear": 202,
+          "max_cnv": 7.736748587755399e-05,
+          "max_balance": 1.4374747825816702e-09,
+          "inventory_error": [
+            6.949369333644702e-09,
+            1.7521492816146746e-09,
+            1.2845596506280822e-08
+          ],
+          "gpu_assemblies": 56,
+          "gpu_updates": 46,
+          "gpu_well_solves": 168,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 10,
+          "rejected": 0,
+          "newton": 45,
+          "linear": 191,
+          "max_cnv": 8.764892922845734e-05,
+          "max_balance": 9.112866310984738e-09,
+          "inventory_error": [
+            2.130041790855035e-08,
+            1.3539576624106874e-08,
+            1.9226713992092652e-08
+          ],
+          "gpu_assemblies": 55,
+          "gpu_updates": 45,
+          "gpu_well_solves": 165,
+          "gpu_tracer_steps": 0
+        }
+      ],
+      [
+        {
+          "accepted": 4,
+          "rejected": 0,
+          "newton": 20,
+          "linear": 79,
+          "max_cnv": 7.965745524892891e-05,
+          "max_balance": 1.0894293701638632e-09,
+          "inventory_error": [
+            2.4819928173659064e-09,
+            1.0140050616646958e-09,
+            5.813271023782435e-09
+          ],
+          "gpu_assemblies": 24,
+          "gpu_updates": 20,
+          "gpu_well_solves": 72,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 4,
+          "rejected": 0,
+          "newton": 25,
+          "linear": 88,
+          "max_cnv": 3.111218278315021e-05,
+          "max_balance": 4.2468177564024314e-10,
+          "inventory_error": [
+            7.556875684082936e-10,
+            7.819228374497588e-10,
+            1.095242995721577e-09
+          ],
+          "gpu_assemblies": 29,
+          "gpu_updates": 25,
+          "gpu_well_solves": 87,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 4,
+          "rejected": 0,
+          "newton": 20,
+          "linear": 74,
+          "max_cnv": 5.6891868551326294e-05,
+          "max_balance": 1.358672443718186e-09,
+          "inventory_error": [
+            6.1053904646910175e-09,
+            3.9977441345877126e-10,
+            3.742295396075055e-09
+          ],
+          "gpu_assemblies": 24,
+          "gpu_updates": 20,
+          "gpu_well_solves": 72,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 4,
+          "rejected": 0,
+          "newton": 20,
+          "linear": 75,
+          "max_cnv": 6.125192410486935e-05,
+          "max_balance": 8.758625470751511e-10,
+          "inventory_error": [
+            3.8370319937407575e-09,
+            6.067592947650767e-10,
+            3.3619072208477237e-09
+          ],
+          "gpu_assemblies": 24,
+          "gpu_updates": 20,
+          "gpu_well_solves": 72,
+          "gpu_tracer_steps": 0
+        }
+      ],
+      [
+        {
+          "accepted": 11,
+          "rejected": 0,
+          "newton": 56,
+          "linear": 228,
+          "max_cnv": 9.928698339106506e-05,
+          "max_balance": 1.927247059705667e-09,
+          "inventory_error": [
+            9.202095209428333e-09,
+            3.990645348091936e-09,
+            3.729169783204829e-09
+          ],
+          "gpu_assemblies": 67,
+          "gpu_updates": 56,
+          "gpu_well_solves": 201,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 10,
+          "rejected": 0,
+          "newton": 49,
+          "linear": 220,
+          "max_cnv": 6.680340334856098e-05,
+          "max_balance": 1.6745485589775843e-09,
+          "inventory_error": [
+            6.432388835544902e-09,
+            1.1233938597614974e-09,
+            6.352475773669276e-09
+          ],
+          "gpu_assemblies": 59,
+          "gpu_updates": 49,
+          "gpu_well_solves": 177,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 11,
+          "rejected": 1,
+          "newton": 68,
+          "linear": 265,
+          "max_cnv": 7.865996961063331e-05,
+          "max_balance": 2.4676571536227017e-09,
+          "inventory_error": [
+            7.772697133282086e-09,
+            3.584055909829734e-09,
+            1.672026270794564e-08
+          ],
+          "gpu_assemblies": 80,
+          "gpu_updates": 68,
+          "gpu_well_solves": 240,
+          "gpu_tracer_steps": 0
+        },
+        {
+          "accepted": 10,
+          "rejected": 0,
+          "newton": 47,
+          "linear": 215,
+          "max_cnv": 9.82052002639971e-05,
+          "max_balance": 1.5691852323971337e-09,
+          "inventory_error": [
+            6.425123020611334e-09,
+            1.9108407100936055e-09,
+            1.4438151037606127e-08
+          ],
+          "gpu_assemblies": 57,
+          "gpu_updates": 47,
+          "gpu_well_solves": 171,
+          "gpu_tracer_steps": 0
+        }
+      ]
+    ],
+    "held_out": [
+      {
+        "day": 25.0,
+        "scores": {
+          "FPR": {
+            "reference": 270.30987548828125,
+            "prior": {
+              "q10": 270.2910054068536,
+              "median": 270.29574278780433,
+              "q90": 270.3072647033174,
+              "covered": false,
+              "crps": 0.007761336358303339
+            },
+            "posterior": {
+              "q10": 270.2940726839303,
+              "median": 270.30048612321343,
+              "q90": 270.31442862406186,
+              "covered": true,
+              "crps": 0.0061127106587690605
+            }
+          },
+          "WBHP_D-1H": {
+            "reference": 202.42869567871094,
+            "prior": {
+              "q10": 200.6343789540826,
+              "median": 201.16033084479096,
+              "q90": 202.3364317646923,
+              "covered": false,
+              "crps": 0.7042238840508102
+            },
+            "posterior": {
+              "q10": 200.98817081639788,
+              "median": 201.67210164330135,
+              "q90": 203.02454270198066,
+              "covered": true,
+              "crps": 0.5210810341624246
+            }
+          },
+          "FWPR": {
+            "reference": 5.87677001953125,
+            "prior": {
+              "q10": 5.86868584581115,
+              "median": 5.874564615194845,
+              "q90": 5.88202707170683,
+              "covered": true,
+              "crps": 0.0030451139179551445
+            },
+            "posterior": {
+              "q10": 5.868788836859919,
+              "median": 5.869787501964214,
+              "q90": 5.875953719583148,
+              "covered": false,
+              "crps": 0.0039589729811614904
+            }
+          },
+          "FOPT": {
+            "reference": 131521.921875,
+            "prior": {
+              "q10": 131520.57323889525,
+              "median": 131528.55420650914,
+              "q90": 131533.15622013362,
+              "covered": true,
+              "crps": 3.7522757075585105
+            },
+            "posterior": {
+              "q10": 131517.90327405732,
+              "median": 131524.3380932642,
+              "q90": 131529.69956983865,
+              "covered": true,
+              "crps": 2.0134465688097407
+            }
+          },
+          "FWPT": {
+            "reference": 135.78639221191406,
+            "prior": {
+              "q10": 135.37321690151444,
+              "median": 135.39583820777275,
+              "q90": 135.48149372955947,
+              "covered": false,
+              "crps": 0.3396677012280378
+            },
+            "posterior": {
+              "q10": 135.3720519983122,
+              "median": 135.41162944455502,
+              "q90": 135.58975512291804,
+              "covered": false,
+              "crps": 0.2678915531027197
+            }
+          },
+          "FGPT": {
+            "reference": 14269231.0,
+            "prior": {
+              "q10": 14265730.024312261,
+              "median": 14267364.307937995,
+              "q90": 14270178.096091442,
+              "covered": true,
+              "crps": 1086.849576317938
+            },
+            "posterior": {
+              "q10": 14266967.565901246,
+              "median": 14268867.733452654,
+              "q90": 14271111.15995593,
+              "covered": true,
+              "crps": 523.7050201097736
+            }
+          }
+        }
+      }
+    ]
+  },
+  "coupled": {
+    "runs": [
+      {
+        "report": {
+          "seed": 23,
+          "truth": {
+            "field_oil_d1": 76.57576055534425,
+            "field_oil_d2": 75.57025433108689,
+            "field_oil_d3": 74.61211024042268,
+            "p1_oil_d3": 43.80614682021372,
+            "manifold_mpa_d3": 3.6988343927734837,
+            "field_oil_d4": 26.98618017462041,
+            "trunk_drop_mpa_d7": 0.687562993962376
+          },
+          "data": {
+            "field_oil_d1": 75.18726159534576,
+            "field_oil_d2": 73.69661124705476,
+            "field_oil_d3": 75.56815118250039,
+            "p1_oil_d3": 43.585754911450394,
+            "manifold_mpa_d3": 3.767222546199981
+          },
+          "prior": {
+            "field_oil_d1": [
+              69.34831155717352,
+              81.12638744498688,
+              93.48116749226037
+            ],
+            "field_oil_d2": [
+              68.5155156614348,
+              79.97273781464497,
+              91.90400405778433
+            ],
+            "field_oil_d3": [
+              67.72208120011774,
+              78.87272534894018,
+              90.40436010921952
+            ],
+            "p1_oil_d3": [
+              36.2614645378757,
+              44.10838215919162,
+              60.506684273224835
+            ],
+            "manifold_mpa_d3": [
+              3.533114654502469,
+              3.601803315444047,
+              3.737311984660078
+            ],
+            "field_oil_d4": [
+              24.191151989168414,
+              27.532000336051883,
+              31.49323320116116
+            ],
+            "trunk_drop_mpa_d7": [
+              0.5231738244489961,
+              0.5910880212075366,
+              0.7260697455181204
+            ]
+          },
+          "field": {
+            "field_oil_d1": [
+              74.44086249360916,
+              74.50865609933598,
+              74.96656622942908
+            ],
+            "field_oil_d2": [
+              73.47257444134318,
+              73.55233053544043,
+              73.96785173231466
+            ],
+            "field_oil_d3": [
+              72.54936241757733,
+              72.64099426164108,
+              73.01532830646057
+            ],
+            "p1_oil_d3": [
+              35.4380930799785,
+              40.01469959401916,
+              45.26108191314111
+            ],
+            "manifold_mpa_d3": [
+              3.533623507465131,
+              3.5804472173753012,
+              3.6172855508004083
+            ],
+            "field_oil_d4": [
+              23.90636356591434,
+              28.23632538329896,
+              32.43060393149925
+            ],
+            "trunk_drop_mpa_d7": [
+              0.5220924618823879,
+              0.5695164394105381,
+              0.6086652205079823
+            ]
+          },
+          "field_p1": {
+            "field_oil_d1": [
+              74.05887821664808,
+              74.41733117476093,
+              74.46493690251066
+            ],
+            "field_oil_d2": [
+              73.11896200330824,
+              73.46828951725678,
+              73.51470497898785
+            ],
+            "field_oil_d3": [
+              72.22334749263864,
+              72.56405404581696,
+              72.6091792123692
+            ],
+            "p1_oil_d3": [
+              41.8014775400444,
+              42.373868233254015,
+              43.05064681699341
+            ],
+            "manifold_mpa_d3": [
+              3.584474975228137,
+              3.593863156497883,
+              3.598483000361422
+            ],
+            "field_oil_d4": [
+              25.6798044861723,
+              26.115045187412644,
+              26.61722242111556
+            ],
+            "trunk_drop_mpa_d7": [
+              0.575074526255593,
+              0.5845203679237454,
+              0.5890704300923635
+            ]
+          },
+          "field_p1_pressure": {
+            "field_oil_d1": [
+              73.94200414683445,
+              74.2228233586807,
+              74.45988705978304
+            ],
+            "field_oil_d2": [
+              73.00413446422212,
+              73.27757647159574,
+              73.50891625847471
+            ],
+            "field_oil_d3": [
+              72.11065116902786,
+              72.3770279008163,
+              72.60295225161502
+            ],
+            "p1_oil_d3": [
+              42.88983280086826,
+              43.34823029249401,
+              43.98663714946484
+            ],
+            "manifold_mpa_d3": [
+              3.6111352272422628,
+              3.6169233453805756,
+              3.6206855815732837
+            ],
+            "field_oil_d4": [
+              24.814520775823286,
+              25.282916131367564,
+              25.627931131861505
+            ],
+            "trunk_drop_mpa_d7": [
+              0.6017425345683272,
+              0.6076316397397539,
+              0.6115852537297458
+            ]
+          },
+          "posterior_log_multipliers": [
+            [
+              -0.03056374081657924,
+              -0.052241159113126205,
+              0.01682777112471762
+            ],
+            [
+              -0.007190280091981802,
+              -0.07559527707644265,
+              0.01388815174945823
+            ],
+            [
+              -0.0004446149376355192,
+              -0.09843119148203286,
+              0.010454741762042105
+            ],
+            [
+              -0.029836131089717104,
+              -0.06704820317663708,
+              0.012378059576393407
+            ]
+          ]
+        },
+        "backend": "cpu",
+        "sha256": {
+          "rumbal-darcy": "2acf836066c8e2d92611fe52af37ba2687c5be09ae7a853cdb831ff89498d94d",
+          "shared_manifold.DATA": "99f7041e91391d6e4d8e2b94ee8ef3dc9ac9948a7153e6b4b967b740bf3bff8d",
+          "shared_manifold.json": "b4cb3c001ffd49e38517488b24478bc76efe5fd2be477e9bf9426ae603c9f8b5"
+        },
+        "simulations": 53,
+        "steps": 244,
+        "trials": 1969,
+        "max_abs_balance_sm3": 0.0012531685642898083
+      },
+      {
+        "report": {
+          "seed": 23,
+          "truth": {
+            "field_oil_d1": 76.57576055534425,
+            "field_oil_d2": 75.57025433108691,
+            "field_oil_d3": 74.61211024042272,
+            "p1_oil_d3": 43.80614682021375,
+            "manifold_mpa_d3": 3.6988343927734832,
+            "field_oil_d4": 26.986180174620443,
+            "trunk_drop_mpa_d7": 0.6875629939623736
+          },
+          "data": {
+            "field_oil_d1": 75.18726159534576,
+            "field_oil_d2": 73.69661124705479,
+            "field_oil_d3": 75.56815118250043,
+            "p1_oil_d3": 43.58575491145042,
+            "manifold_mpa_d3": 3.7672225461999806
+          },
+          "prior": {
+            "field_oil_d1": [
+              69.3483115571735,
+              81.12638744498688,
+              93.48116749226034
+            ],
+            "field_oil_d2": [
+              68.5155156614348,
+              79.97273781464492,
+              91.90400405778432
+            ],
+            "field_oil_d3": [
+              67.7220812001177,
+              78.87272534894012,
+              90.40436010921954
+            ],
+            "p1_oil_d3": [
+              36.26146453787566,
+              44.10838215919155,
+              60.506684273224835
+            ],
+            "manifold_mpa_d3": [
+              3.533114654502469,
+              3.6018033154440467,
+              3.7373119846600775
+            ],
+            "field_oil_d4": [
+              24.191151989168425,
+              27.532000336051887,
+              31.49323320116118
+            ],
+            "trunk_drop_mpa_d7": [
+              0.5231738244489954,
+              0.5910880212075367,
+              0.7260697455181206
+            ]
+          },
+          "field": {
+            "field_oil_d1": [
+              74.4408624936092,
+              74.50865609933598,
+              74.96656622942915
+            ],
+            "field_oil_d2": [
+              73.47257444134324,
+              73.5523305354404,
+              73.96785173231471
+            ],
+            "field_oil_d3": [
+              72.54936241757738,
+              72.64099426164114,
+              73.01532830646067
+            ],
+            "p1_oil_d3": [
+              35.43809307997856,
+              40.01469959401929,
+              45.261081913141176
+            ],
+            "manifold_mpa_d3": [
+              3.533623507465133,
+              3.580447217375304,
+              3.6172855508004087
+            ],
+            "field_oil_d4": [
+              23.906363565914365,
+              28.236325383298933,
+              32.43060393149931
+            ],
+            "trunk_drop_mpa_d7": [
+              0.5220924618823908,
+              0.5695164394105403,
+              0.6086652205079818
+            ]
+          },
+          "field_p1": {
+            "field_oil_d1": [
+              74.05887821664817,
+              74.41733117476096,
+              74.46493690251066
+            ],
+            "field_oil_d2": [
+              73.11896200330828,
+              73.46828951725679,
+              73.51470497898785
+            ],
+            "field_oil_d3": [
+              72.22334749263862,
+              72.56405404581699,
+              72.60917921236916
+            ],
+            "p1_oil_d3": [
+              41.80147754004439,
+              42.373868233253994,
+              43.05064681699344
+            ],
+            "manifold_mpa_d3": [
+              3.5844749752281384,
+              3.593863156497884,
+              3.5984830003614228
+            ],
+            "field_oil_d4": [
+              25.679804486172376,
+              26.115045187412683,
+              26.61722242111553
+            ],
+            "trunk_drop_mpa_d7": [
+              0.5750745262555951,
+              0.5845203679237461,
+              0.5890704300923628
+            ]
+          },
+          "field_p1_pressure": {
+            "field_oil_d1": [
+              73.94200414683453,
+              74.22282335868078,
+              74.45988705978309
+            ],
+            "field_oil_d2": [
+              73.0041344642222,
+              73.27757647159584,
+              73.50891625847474
+            ],
+            "field_oil_d3": [
+              72.11065116902789,
+              72.37702790081637,
+              72.60295225161501
+            ],
+            "p1_oil_d3": [
+              42.8898328008683,
+              43.34823029249402,
+              43.986637149464826
+            ],
+            "manifold_mpa_d3": [
+              3.6111352272422623,
+              3.6169233453805756,
+              3.6206855815732837
+            ],
+            "field_oil_d4": [
+              24.81452077582333,
+              25.28291613136758,
+              25.62793113186154
+            ],
+            "trunk_drop_mpa_d7": [
+              0.6017425345683278,
+              0.6076316397397543,
+              0.611585253729746
+            ]
+          },
+          "posterior_log_multipliers": [
+            [
+              -0.03056374081657851,
+              -0.05224115911312394,
+              0.016827771124718147
+            ],
+            [
+              -0.007190280091981063,
+              -0.07559527707644247,
+              0.013888151749458384
+            ],
+            [
+              -0.0004446149376347527,
+              -0.09843119148203161,
+              0.01045474176204267
+            ],
+            [
+              -0.02983613108971589,
+              -0.06704820317663672,
+              0.01237805957639339
+            ]
+          ]
+        },
+        "backend": "cuda",
+        "sha256": {
+          "rumbal-darcy": "2acf836066c8e2d92611fe52af37ba2687c5be09ae7a853cdb831ff89498d94d",
+          "shared_manifold.DATA": "99f7041e91391d6e4d8e2b94ee8ef3dc9ac9948a7153e6b4b967b740bf3bff8d",
+          "shared_manifold.json": "b4cb3c001ffd49e38517488b24478bc76efe5fd2be477e9bf9426ae603c9f8b5"
+        },
+        "simulations": 53,
+        "steps": 244,
+        "trials": 1969,
+        "max_abs_balance_sm3": 0.0012531550601124763
+      }
+    ],
+    "max_difference": 1.2789769243681803e-13,
+    "checked": 84
+  },
+  "darcy": "8eca0c657d23b6710d3a7f57822a9e11553df1e1",
+  "rumbal": "3974ca37817839b92d2c27512b8af8cef06332d1",
+  "input_sha256": "c8638b3dc99d4345a27445ba0df0b79a1f04263064967fc641b01b11b097aca2"
+}
